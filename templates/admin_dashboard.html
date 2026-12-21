@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CyberRakshak Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="safety-page">
+
+    <h1>CyberRakshak Admin Dashboard</h1>
+
+    <h2>Welcome, Admin!</h2>
+
+    <h2>Submitted Reports and Feedback</h2>
+
+{% if submissions %}
+    {% for item in submissions %}
+        <div class="card">
+            <h3>{{ item['submission_type'] }}</h3>
+            <p><strong>Name:</strong> {{ item['name'] }}</p>
+            <p><strong>Message:</strong> {{ item['message'] }}</p>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No reports or feedback submitted yet.</p>
+{% endif %}
+
+    <br>
+
+    <a href="/admin/logout">
+        <button>Logout</button>
+    </a>
+
+</body>
+</html>

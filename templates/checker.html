@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scam Message Checker - CyberRakshak</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="awareness-page scam-page">
+
+<header>
+    <h1>CyberRakshak</h1>
+    <p>Scam Message Awareness Checker</p>
+</header>
+
+<section>
+    <h2>Check a Suspicious Message</h2>
+
+    <form action="/check" method="POST">
+        <textarea name="message"
+        placeholder="Paste your suspicious message here..."
+        rows="6" required></textarea>
+
+        <br><br>
+
+        <button type="submit">Check Message</button>
+    </form>
+
+    <p>Never enter real passwords, OTPs or banking details.</p>
+</section>
+
+</body>
+</html>

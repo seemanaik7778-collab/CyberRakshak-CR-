@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cyber Safety Quiz - CyberRakshak</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="quiz-page">
+
+<header>
+    <h1>CyberRakshak</h1>
+    <h2>Cyber Safety Quiz</h2>
+    <p>Test your knowledge and stay cyber safe!</p>
+</header>
+
+<section class="quiz-container">
+
+    <div class="question-card">
+        <h3>1. Should you share your OTP with anyone?</h3>
+        <label>
+            <input type="radio" name="q1" value="wrong">
+            Yes
+        </label>
+        <label>
+            <input type="radio" name="q1" value="correct">
+            No
+        </label>
+    </div>
+
+    <div class="question-card">
+        <h3>2. What should you do with an unknown suspicious link?</h3>
+        <label>
+            <input type="radio" name="q2" value="correct">
+            Avoid clicking it
+        </label>
+        <label>
+            <input type="radio" name="q2" value="wrong">
+            Click it
+        </label>
+    </div>
+
+    <div class="question-card">
+        <h3>3. What is phishing?</h3>
+        <label>
+            <input type="radio" name="q3" value="correct">
+            Trying to steal information through deception
+        </label>
+        <label>
+            <input type="radio" name="q3" value="wrong">
+            A computer game
+        </label>
+    </div>
+
+    <button onclick="checkQuiz()">Submit Answers</button>
+
+    <h2 id="result"></h2>
+
+</section>
+
+<script>
+function checkQuiz() {
+    let score = 0;
+
+    for (let i = 1; i <= 3; i++) {
+        let answer = document.querySelector(
+            'input[name="q' + i + '"]:checked'
+        );
+
+        if (answer && answer.value === "correct") {
+            score++;
+        }
+    }
+
+    document.getElementById("result").innerHTML =
+        "Your Score: " + score + " / 3";
+}
+</script>
+
+</body>
+</html>

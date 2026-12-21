@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CyberRakshak Admin Login</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="admin-login-page">
+
+    <div class="admin-login-card">
+
+        <div class="admin-icon">🔐</div>
+
+        <h1>Admin Login</h1>
+        <p class="admin-subtitle">
+            CyberRakshak Management Portal
+        </p>
+
+        <form method="POST">
+
+            <label>Username</label>
+            <input type="text"
+                   name="username"
+                   placeholder="Enter your username"
+                   required>
+
+            <label>Password</label>
+            <input type="password"
+                   name="password"
+                   placeholder="Enter your password"
+                   required>
+
+            <button type="submit">Login to Dashboard</button>
+
+        </form>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="admin-message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <p class="admin-footer">CyberRakshak | Secure Admin Access</p>
+
+    </div>
+
+</body>
+</html>

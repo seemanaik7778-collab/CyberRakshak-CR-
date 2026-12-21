@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CyberRakshak - Submit</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="report-page">
+
+    <h1>Submit Report or Feedback</h1>
+
+    <form method="POST" action="/submit">
+
+        <label>Your Name</label>
+        <input type="text" name="name" required>
+
+        <label>Submission Type</label>
+        <select name="submission_type" required>
+            <option value="">Select Type</option>
+            <option value="Report">Report</option>
+            <option value="Feedback">Feedback</option>
+        </select>
+
+        <label>Message</label>
+        <textarea name="message" required></textarea>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+</body>
+</html>
